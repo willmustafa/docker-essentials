@@ -1,0 +1,17 @@
+services:
+  postgresql:
+    image: postgres:${POSTGRESQL_VERSION:-16}
+    container_name: ${POSTGRESQL_CONTAINER_NAME:-postgresql}
+    restart: unless-stopped
+    ports:
+      - "${POSTGRESQL_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRESQL_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRESQL_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRESQL_DATABASE:-app}
+    volumes:
+      - postgresql_data:/var/lib/postgresql/data
+
+volumes:
+  postgresql_data:
+
